@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel — Gisa Putrique</title>
+  <link rel="stylesheet" href="assets/css/index.css">
+
+  <!-- ==============Importação FiraBase================== -->
+  <script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore-compat.js"></script>
+  <script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyBFXH3bPvakXVjpWJnBbvKHF6U3uSZhYJ8",
+  authDomain: "siteagendamentosmanicure.firebaseapp.com",
+  projectId: "siteagendamentosmanicure",
+  storageBucket: "siteagendamentosmanicure.firebasestorage.app",
+  messagingSenderId: "98512965867",
+  appId: "1:98512965867:web:a4a4f4d4e7434ff68beeae"
+  };
+
+  // Inicializar FireBase
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.firestore();
+
+  </script>
+
+  
+</head>
+<body>
+
+  <!-- Decoração de fundo -->
+  <div class="fundo-decorativo"></div>
+  <div class="fundo-linhas"></div>
+
+  <!-- ═══════════════════════════════════════
+       CABEÇALHO
+  ═══════════════════════════════════════ -->
+  <header class="cabecalho">
+
+    <div class="cabecalho-marca">
+      <div class="cabecalho-emblema">💅</div>
+      <div class="cabecalho-textos">
+        <div class="cabecalho-nome">Gisa <em>Putrique</em></div>
+        <span class="cabecalho-slogan">Painel Administrativo</span>
+      </div>
+    </div>
+
+    <a href="index.html" class="btn-voltar-site">← Voltar ao Site</a>
+
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       ÁREA PRINCIPAL
+  ═══════════════════════════════════════ -->
+  <main class="area-admin">
+
+    <!-- ─── CARD DE LOGIN ─── -->
+    <div class="card-login" id="card-login">
+
+      <span class="login-icone">🔐</span>
+      <h2 class="login-titulo">Área Administrativa</h2>
+      <p class="login-descricao">
+        Digite a senha para acessar o painel da Gisa Putrique
+      </p>
+
+      <!-- Mensagem de erro de senha (exibida pelo JS) -->
+      <div class="alerta-erro" id="erro-login">
+        Senha incorreta. Tente novamente.
+      </div>
+      <!-- Campo de senha -->
+      <div class="campo-grupo">
+        <label for="campo-senha">Senha de Acesso</label>
+        <input
+          type="password"
+          id="campo-senha"
+          placeholder="••••••"
+        />
+      </div>
+
+      <!-- Botão entrar -->
+      <button class="btn-entrar" id="btn-entrar" type="button">
+        Entrar →
+      </button>
+
+      <p class="login-dica">
+        Senha padrão: <strong>1234</strong>
+      </p>
+
+    </div>
+
+    <!-- ─── PAINEL (exibido pelo JS após login) ─── -->
+    <div class="painel-dashboard" id="painel-dashboard">
+
+      <!-- Cabeçalho do painel -->
+      <div class="dashboard-cabecalho">
+        <div>
+          <h2 class="dashboard-titulo">Painel de <em>Agendamentos</em></h2>
+          <p class="dashboard-subtitulo">Gisa Putrique · Nail Studio</p>
+        </div>
+        <button href="painel.html" class="btn-sair" id="btn-sair" type="button">Sair</button>
+      </div>
+
+      <!-- Cards de estatísticas (preenchidos pelo JS) -->
+      <div class="estatisticas-grade" id="estatisticas-grade">
+        <!-- Preenchido pelo painel.js -->
+      </div>
+
+      <!-- Tabela de agendamentos -->
+      <div class="tabela-card">
+
+        <div class="tabela-cabecalho">
+          <h3 class="tabela-titulo">Lista de Agendamentos</h3>
+
+          <!-- Botões de filtro -->
+          <div class="filtros-area">
+            <button class="filtro-btn ativo" id="filtro-todos"   type="button">Todos</button>
+            <button class="filtro-btn"       id="filtro-hoje"    type="button">Hoje</button>
+            <button class="filtro-btn"       id="filtro-semana"  type="button">Esta Semana</button>
+          </div>
+        </div>
+
+        <!-- Lista (preenchida pelo JS) -->
+        <div class="agendamentos-lista" id="agendamentos-lista">
+          <!-- Preenchido pelo painel.js -->
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <strong>Gisa Putrique</strong> · Nail Studio · © 2025
+  </footer>
+
+  <!-- JS do painel (você irá desenvolver) -->
+  <script src="assets/js/painel.js"></script>
+
+</body>
+</html>

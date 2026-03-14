@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════
+   VARIABLES.CSS — Gisa Putrique Nail Studio
+   Variáveis globais compartilhadas entre
+   todas as páginas do projeto
+═══════════════════════════════════════════════════ */
+
+:root {
+
+  /* ─── CORES PRINCIPAIS ─── */
+  --rosa-escuro:   #b05070;
+  --rosa-medio:    #d4849a;
+  --rosa-claro:    #f0c4ce;
+  --rosa-palido:   #fdf0f3;
+
+  /* ─── CORES DE FUNDO ─── */
+  --creme:         #fdf8f5;
+  --branco:        #ffffff;
+
+  /* ─── CORES DOURADAS ─── */
+  --ouro:          #c8a97e;
+  --ouro-claro:    #ecdfc8;
+
+  /* ─── CORES ESCURAS ─── */
+  --preto-suave:   #1a1015;
+  --vinho:         #5a2035;
+
+  /* ─── CORES DE TEXTO ─── */
+  --texto-escuro:  #2e1520;
+  --texto-medio:   #7a4858;
+  --texto-claro:   #b08090;
+
+  /* ─── SOMBRAS ─── */
+  --sombra-rosa:   rgba(176, 80, 112, 0.18);
+  --sombra-suave:  rgba(26, 16, 21, 0.08);
+  --sombra-escura: rgba(26, 16, 21, 0.35);
+
+  /* ─── BORDAS ─── */
+  --borda-rosa:    1.5px solid var(--rosa-claro);
+  --borda-ouro:    1px solid rgba(200, 169, 126, 0.25);
+
+  /* ─── BORDER RADIUS ─── */
+  --raio-pequeno:  8px;
+  --raio-medio:    14px;
+  --raio-grande:   24px;
+  --raio-circular: 50px;
+
+  /* ─── TRANSIÇÕES ─── */
+  --transicao:     all 0.3s ease;
+  --transicao-lenta: all 0.45s ease;
+
+  /* ─── GRADIENTES ─── */
+  --gradiente-escuro:  linear-gradient(135deg, var(--preto-suave) 0%, var(--vinho) 100%);
+  --gradiente-rosa:    linear-gradient(135deg, var(--vinho), var(--rosa-escuro));
+  --gradiente-ouro:    linear-gradient(135deg, var(--ouro), var(--rosa-medio));
+
+  /* ─── ESPAÇAMENTOS ─── */
+  --espaco-xs:  0.5rem;
+  --espaco-sm:  1rem;
+  --espaco-md:  1.5rem;
+  --espaco-lg:  2.5rem;
+  --espaco-xl:  4rem;
+}

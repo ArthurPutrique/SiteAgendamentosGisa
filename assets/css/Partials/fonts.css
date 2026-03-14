@@ -1,0 +1,23 @@
+/* ═══════════════════════════════════════════════════
+   FONTS.CSS — Gisa Putrique Nail Studio
+   Arquivo dedicado para importação de fontes
+   Todas as fontes do projeto ficam aqui
+═══════════════════════════════════════════════════ */
+
+/* ─── IMPORTAÇÃO DO GOOGLE FONTS ─── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════
+   GUIA DE USO DAS FONTES
+   
+   Cormorant Garamond — Fonte de Títulos (Serif Elegante)
+   Uso: Títulos, nome da marca, headings principais
+   Exemplo: font-family: 'Cormorant Garamond', serif;
+   Pesos disponíveis: 300, 400, 600, 700
+   Estilo itálico disponível: sim
+   
+   Outfit — Fonte de Texto (Sans-serif Moderna)
+   Uso: Corpo do texto, labels, botões, parágrafos
+   Exemplo: font-family: 'Outfit', sans-serif;
+   Pesos disponíveis: 300, 400, 500, 600, 700
+═══════════════════════════════════════════════════ */

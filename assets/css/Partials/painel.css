@@ -1,0 +1,563 @@
+/* ═══════════════════════════════════════════════════
+   PAINEL.CSS — Gisa Putrique Nail Studio
+   Estilos da página do painel administrativo
+═══════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   RESET E BASE
+───────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--creme);
+  color: var(--texto-escuro);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+
+/* ─────────────────────────────────────────
+   ANIMAÇÕES
+───────────────────────────────────────── */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-7px); }
+  75%      { transform: translateX(7px); }
+}
+
+
+/* ─────────────────────────────────────────
+   FUNDO DECORATIVO
+───────────────────────────────────────── */
+.fundo-decorativo {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+
+.fundo-decorativo::before {
+  content: '';
+  position: absolute; top: -20%; right: -15%;
+  width: 70vw; height: 70vw;
+  background: radial-gradient(ellipse, rgba(240, 196, 206, 0.15) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.fundo-decorativo::after {
+  content: '';
+  position: absolute; bottom: -20%; left: -15%;
+  width: 55vw; height: 55vw;
+  background: radial-gradient(ellipse, rgba(200, 169, 126, 0.08) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.fundo-linhas {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(176, 80, 112, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 80, 112, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CABEÇALHO
+═══════════════════════════════════════════════════ */
+.cabecalho {
+  position: relative; z-index: 100;
+  background: var(--gradiente-escuro);
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 40px var(--sombra-escura);
+  border-bottom: 1px solid var(--borda-ouro);
+}
+
+.cabecalho-marca {
+  display: flex; align-items: center;
+  gap: 14px; padding: 1.1rem 0;
+}
+
+.cabecalho-emblema {
+  width: 50px; height: 50px;
+  background: var(--gradiente-ouro);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 0 2px rgba(200, 169, 126, 0.3), 0 4px 16px var(--sombra-rosa);
+}
+
+.cabecalho-nome {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600;
+  color: var(--branco); letter-spacing: 1px; line-height: 1;
+}
+
+.cabecalho-nome em { color: var(--ouro); font-style: italic; }
+
+.cabecalho-slogan {
+  font-size: 0.6rem; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--ouro-claro);
+  font-weight: 300; opacity: 0.8;
+}
+
+.btn-voltar-site {
+  background: transparent;
+  border: var(--borda-ouro);
+  color: rgba(253, 240, 243, 0.7);
+  padding: 0.55rem 1.3rem;
+  border-radius: var(--raio-circular);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: var(--transicao);
+}
+
+.btn-voltar-site:hover {
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: var(--preto-suave);
+  font-weight: 600;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ÁREA PRINCIPAL
+═══════════════════════════════════════════════════ */
+.area-admin {
+  position: relative; z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CARD DE LOGIN
+═══════════════════════════════════════════════════ */
+.card-login {
+  max-width: 420px;
+  margin: 1rem auto 0;
+  background: var(--branco);
+  border-radius: var(--raio-grande);
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 20px 60px var(--sombra-suave);
+  border: 1px solid rgba(240, 196, 206, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: entrar 0.45s ease;
+}
+
+/* Barra colorida no topo do card */
+.card-login::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vinho), var(--ouro), var(--rosa-escuro));
+}
+
+.login-icone {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.login-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--texto-escuro);
+  margin-bottom: 0.4rem;
+}
+
+.login-descricao {
+  font-size: 0.82rem;
+  color: var(--texto-claro);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.login-dica {
+  font-size: 0.72rem;
+  color: var(--texto-claro);
+  margin-top: 1.2rem;
+}
+
+.login-dica strong {
+  color: var(--rosa-escuro);
+}
+
+/* Campo do formulário de login */
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  margin-bottom: 1.3rem;
+}
+
+.campo-grupo label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+  font-weight: 500;
+}
+
+.campo-grupo input {
+  border: var(--borda-rosa);
+  border-radius: var(--raio-medio);
+  padding: 0.85rem 1.1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  color: var(--texto-escuro);
+  background: var(--rosa-palido);
+  outline: none;
+  transition: var(--transicao);
+  width: 100%;
+}
+
+.campo-grupo input:focus {
+  border-color: var(--rosa-escuro);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(176, 80, 112, 0.08);
+}
+
+/* Alerta de erro */
+.alerta-erro {
+  display: none;
+  background: #fff0f3;
+  border: 1px solid #ffc0d0;
+  color: #c0392b;
+  border-radius: var(--raio-medio);
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+  animation: sacudir 0.35s ease;
+}
+
+/* Botão entrar */
+.btn-entrar {
+  width: 100%;
+  background: var(--gradiente-rosa);
+  color: var(--branco);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: var(--raio-circular);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transicao);
+  box-shadow: 0 8px 28px var(--sombra-rosa);
+}
+
+.btn-entrar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--sombra-rosa);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   PAINEL DASHBOARD
+═══════════════════════════════════════════════════ */
+
+/* Oculto por padrão — exibido pelo JS após login */
+.painel-dashboard {
+  display: none;
+  animation: entrar 0.4s ease;
+}
+
+/* Classe adicionada pelo JS */
+.painel-dashboard.visivel {
+  display: block;
+}
+
+/* Cabeçalho do dashboard */
+.dashboard-cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--texto-escuro);
+}
+
+.dashboard-titulo em {
+  color: var(--rosa-escuro);
+  font-style: italic;
+}
+
+.dashboard-subtitulo {
+  font-size: 0.78rem;
+  color: var(--texto-claro);
+  margin-top: 0.3rem;
+}
+
+/* Botão sair */
+.btn-sair {
+  background: transparent;
+  border: var(--borda-rosa);
+  color: var(--texto-claro);
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--raio-circular);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transicao);
+}
+
+.btn-sair:hover {
+  border-color: var(--rosa-escuro);
+  color: var(--rosa-escuro);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CARDS DE ESTATÍSTICAS
+═══════════════════════════════════════════════════ */
+.estatisticas-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+
+.estatistica-card {
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 1.6rem;
+  text-align: center;
+  box-shadow: 0 4px 20px var(--sombra-suave);
+  border: var(--borda-rosa);
+  transition: var(--transicao);
+}
+
+.estatistica-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px var(--sombra-rosa);
+}
+
+.estatistica-numero {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  color: var(--rosa-escuro);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.estatistica-rotulo {
+  font-size: 0.7rem;
+  color: var(--texto-claro);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   TABELA DE AGENDAMENTOS
+═══════════════════════════════════════════════════ */
+.tabela-card {
+  background: var(--branco);
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+  box-shadow: 0 4px 28px var(--sombra-suave);
+  border: 1px solid rgba(240, 196, 206, 0.3);
+}
+
+.tabela-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-bottom: var(--borda-rosa);
+}
+
+.tabela-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--texto-escuro);
+}
+
+/* Botões de filtro */
+.filtros-area {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  background: var(--rosa-palido);
+  border: var(--borda-rosa);
+  color: var(--texto-claro);
+  padding: 0.38rem 1rem;
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transicao);
+}
+
+/* Classe adicionada pelo JS no filtro ativo */
+.filtro-btn.ativo,
+.filtro-btn:hover {
+  background: var(--rosa-escuro);
+  border-color: var(--rosa-escuro);
+  color: var(--branco);
+}
+
+/* Lista de agendamentos */
+.agendamentos-lista {
+  padding: 0.5rem 0;
+  min-height: 100px;
+}
+
+/* Item individual da lista */
+.agendamento-item {
+  display: grid;
+  grid-template-columns: 2fr 1.8fr 1.6fr 1fr 40px;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 2rem;
+  border-bottom: 1px solid rgba(240, 196, 206, 0.2);
+  transition: background 0.2s;
+  font-size: 0.86rem;
+}
+
+.agendamento-item:hover { background: var(--rosa-palido); }
+.agendamento-item:last-child { border-bottom: none; }
+
+.item-nome     { font-weight: 600; color: var(--texto-escuro); }
+.item-telefone { font-size: 0.8rem; color: var(--texto-claro); }
+
+.item-servico {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--rosa-palido);
+  border: 1px solid var(--rosa-claro);
+  color: var(--texto-medio);
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.item-data {
+  color: var(--texto-escuro);
+  font-weight: 500;
+  font-size: 0.83rem;
+}
+
+.item-badge {
+  background: #d1fadf;
+  color: #166534;
+  font-size: 0.68rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Botão remover */
+.item-btn-remover {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--texto-claro);
+  font-size: 0.9rem;
+  padding: 6px;
+  border-radius: var(--raio-pequeno);
+  transition: var(--transicao);
+  line-height: 1;
+}
+
+.item-btn-remover:hover {
+  background: #fff0f3;
+  color: #c0392b;
+}
+
+/* Aviso de lista vazia */
+.lista-vazia {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--texto-claro);
+  font-size: 0.9rem;
+}
+
+.lista-vazia-icone {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RODAPÉ
+═══════════════════════════════════════════════════ */
+.rodape {
+  position: relative; z-index: 1;
+  background: var(--gradiente-escuro);
+  color: rgba(253, 240, 243, 0.4);
+  text-align: center;
+  padding: 1.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  margin-top: 3rem;
+}
+
+.rodape strong { color: var(--ouro); }
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVO
+═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .cabecalho { padding: 0 1.5rem; }
+  .area-admin { padding: 2rem 1rem 4rem; }
+  .estatisticas-grade { grid-template-columns: 1fr 1fr; }
+  .agendamento-item { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .item-servico, .item-data { display: none; }
+  .tabela-cabecalho { padding: 1.2rem 1.5rem; }
+  .agendamento-item { padding: 1rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .estatisticas-grade { grid-template-columns: 1fr 1fr; }
+  .cabecalho-slogan { display: none; }
+}

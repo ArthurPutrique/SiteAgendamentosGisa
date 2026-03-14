@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gisa Putrique — Nail Studio</title>
+
+  <!-- Fontes -->
+  <link rel="stylesheet" href="assets/css/index.css">
+  
+  <!-- FavIcon -->
+   <link rel="icon" href="assets/favicons/favicon.ico" type="image/x-icon">
+
+
+   <!-- ==============Importação FiraBase================== -->
+  <script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore-compat.js"></script>
+  <script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyBFXH3bPvakXVjpWJnBbvKHF6U3uSZhYJ8",
+  authDomain: "siteagendamentosmanicure.firebaseapp.com",
+  projectId: "siteagendamentosmanicure",
+  storageBucket: "siteagendamentosmanicure.firebasestorage.app",
+  messagingSenderId: "98512965867",
+  appId: "1:98512965867:web:a4a4f4d4e7434ff68beeae"
+  };
+
+  // Inicializar FireBase
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.firestore();
+
+  </script>
+
+
+</head>
+<body>
+
+  <!-- Decoração de fundo -->
+  <div class="fundo-decorativo"></div>
+  <div class="fundo-linhas"></div>
+
+  <!-- ═══════════════════════════════════════
+       CABEÇALHO
+  ═══════════════════════════════════════ -->
+  <header class="cabecalho">
+
+    <!-- Marca / Logo -->
+    <div class="cabecalho-marca">
+      <div class="cabecalho-emblema">💅</div>
+      <div class="cabecalho-textos">
+        <h1 class="cabecalho-nome">Gisa <em>Putrique</em></h1>
+        <span class="cabecalho-slogan">Nail Studio · Desde 2018</span>
+      </div>
+    </div>
+
+    <!-- Navegação Desktop -->
+    <nav class="cabecalho-nav">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#agendar">Agendamento</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Botões do cabeçalho -->
+    <div class="cabecalho-botoes">
+      <a href="#agendar" class="btn-agendar">✦ Agendar</a>
+      <a href="painel.html" class="btn-painel">Painel</a>
+    </div>
+
+  </header>
+
+  <!-- Navegação Mobile -->
+  <nav class="nav-mobile">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-conteudo">
+      <span class="hero-etiqueta">✦ Agendamento Online Disponível</span>
+      <h2 class="hero-titulo">
+        Arte nas suas unhas,<br>
+        <em>cuidado</em> em cada detalhe
+      </h2>
+      <p class="hero-descricao">
+        Agende seu horário com a Gisa Putrique de forma rápida, elegante e sem complicações.
+      </p>
+      <div class="hero-acoes">
+        <a href="#agendar" class="btn-primario">✦ Agendar Agora</a>
+        <a href="#servicos" class="btn-secundario">Ver Serviços</a>
+      </div>
+    </div>
+    <div class="hero-decoracao">
+      <div class="hero-circulo-1"></div>
+      <div class="hero-circulo-2"></div>
+      <div class="hero-circulo-3"></div>
+      <span class="hero-emoji">💅</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SOBRE
+  ═══════════════════════════════════════ -->
+  <section id="sobre" class="sobre">
+
+    <div class="secao-titulo">
+      <div class="secao-linha"></div>
+      <h2>Sobre <em>Nós</em></h2>
+      <div class="secao-linha"></div>
+    </div>
+
+    <p class="secao-descricao">
+      Com mais de 10 anos de experiência, a Gisa Putrique oferece um atendimento
+      personalizado, carinhoso e de alta qualidade para realçar a sua beleza.
+    </p>
+
+    <div class="sobre-cards">
+
+      <div class="sobre-card">
+        <span class="sobre-icone">🏆</span>
+        <h3>10+ Anos</h3>
+        <p>de experiência em Manicure e Pedicure com excelência</p>
+      </div>
+
+      <div class="sobre-card destaque">
+        <span class="sobre-icone">💎</span>
+        <h3>Qualidade</h3>
+        <p>Produtos premium e técnicas modernas para melhor resultado</p>
+      </div>
+
+      <div class="sobre-card">
+        <span class="sobre-icone">🌸</span>
+        <h3>Cuidado</h3>
+        <p>Atendimento personalizado com muito carinho e atenção</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVIÇOS
+  ═══════════════════════════════════════ -->
+  <section id="servicos" class="servicos">
+
+    <div class="secao-titulo">
+      <div class="secao-linha"></div>
+      <h2>Nossos <em>Serviços</em></h2>
+      <div class="secao-linha"></div>
+    </div>
+
+    <p class="secao-descricao">
+      Escolha o serviço ideal para você e agende seu horário
+    </p>
+
+    <div class="servicos-grid">
+
+      <div class="servico-card">
+        <div class="servico-icone">💅</div>
+        <h3>Manicure</h3>
+        <p>Cuidado completo para suas unhas das mãos</p>
+      </div>
+
+      <div class="servico-card">
+        <div class="servico-icone">🦶</div>
+        <h3>Pedicure</h3>
+        <p>Tratamento relaxante e completo para os pés</p>
+      </div>
+
+      <div class="servico-card destaque">
+        <div class="servico-icone">✨</div>
+        <h3>Esmaltação em Gel</h3>
+        <p>Durabilidade e brilho por até 3 semanas</p>
+        <span class="servico-tag">Popular</span>
+      </div>
+
+      <div class="servico-card">
+        <div class="servico-icone">🌸</div>
+        <h3>Nail Art</h3>
+        <p>Designs exclusivos e personalizados para você</p>
+      </div>
+
+      <div class="servico-card">
+        <div class="servico-icone">💎</div>
+        <h3>Alongamento</h3>
+        <p>Gel ou acrílico com acabamento impecável</p>
+      </div>
+
+      <div class="servico-card">
+        <div class="servico-icone">🌿</div>
+        <h3>Spa dos Pés</h3>
+        <p>Relaxamento completo com esfoliação e hidratação</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       AGENDAMENTO
+  ═══════════════════════════════════════ -->
+  <section id="agendar" class="secao-agendar">
+
+    <div class="secao-titulo">
+      <div class="secao-linha"></div>
+      <h2>Faça seu <em>Agendamento</em></h2>
+      <div class="secao-linha"></div>
+    </div>
+
+    <p class="secao-descricao">
+      Preencha os campos abaixo para reservar seu horário
+    </p>
+
+    <!-- Card do formulário -->
+    <div class="card-formulario">
+
+      <!-- Barra decorativa no topo do card -->
+      <div class="card-barra-topo"></div>
+
+      <!-- Campos do formulário -->
+      <div class="formulario-campos">
+
+        <div class="campo-grupo">
+          <label for="campo-nome">Nome Completo</label>
+          <input type="text" id="campo-nome" placeholder="Ex: Ana Carolina" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="campo-tel">Telefone / WhatsApp</label>
+          <input type="tel" id="campo-tel" placeholder="(00) 00000-0000" />
+        </div>
+
+        <div class="campo-grupo campo-completo">
+          <label for="campo-servico">Serviço Desejado</label>
+          <select id="campo-servico">
+            <option value="">— Selecione um serviço —</option>
+            <option value="Manicure">💅 Manicure</option>
+            <option value="Pedicure">🦶 Pedicure</option>
+            <option value="Esmaltação em Gel">✨ Esmaltação em Gel</option>
+            <option value="Nail Art">🌸 Nail Art</option>
+            <option value="Alongamento em Gel">💎 Alongamento em Gel</option>
+            <option value="Alongamento Acrílico">💎 Alongamento Acrílico</option>
+            <option value="Spa dos Pés">🌿 Spa dos Pés</option>
+            <option value="Manicure + Pedicure">💅🦶 Manicure + Pedicure</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="campo-data">Data do Agendamento</label>
+          <input type="date" id="campo-data" />
+        </div>
+
+      </div>
+
+      <!-- Título dos horários -->
+      <div class="horarios-secao">
+        <p class="horarios-titulo">Escolha um Horário</p>
+
+        <!-- Legenda -->
+        <div class="horarios-legenda">
+          <span class="legenda-item">
+            <span class="legenda-ponto livre"></span> Disponível
+          </span>
+          <span class="legenda-item">
+            <span class="legenda-ponto selecionado"></span> Selecionado
+          </span>
+          <span class="legenda-item">
+            <span class="legenda-ponto ocupado"></span> Ocupado
+          </span>
+        </div>
+
+        <!-- Grade de horários -->
+        <div class="horarios-grade" id="grade-horarios">
+          <button class="horario-btn" type="button">08:00</button>
+          <button class="horario-btn" type="button">09:00</button>
+          <button class="horario-btn" type="button">10:00</button>
+          <button class="horario-btn" type="button">11:00</button>
+          <button class="horario-btn" type="button">13:00</button>
+          <button class="horario-btn" type="button">14:00</button>
+          <button class="horario-btn" type="button">15:00</button>
+          <button class="horario-btn" type="button">16:00</button>
+          <button class="horario-btn" type="button">17:00</button>
+          <button class="horario-btn" type="button">18:00</button>
+        </div>
+
+      </div>
+
+      <!-- Horário escolhido (aparece após clicar) -->
+      <div class="horario-escolhido" id="horario-escolhido">
+        <!-- Preenchido pelo JS -->
+      </div>
+
+      <!-- Mensagem de erro (aparece se campos vazios) -->
+      <div class="alerta-erro" id="alerta-erro">
+        <span>⚠️</span>
+        <p>Por favor, preencha todos os campos antes de confirmar!</p>
+      </div>
+
+      <!-- Tela de sucesso (aparece após confirmar) -->
+      <div class="tela-sucesso" id="tela-sucesso">
+        <div class="sucesso-icone">✓</div>
+        <h3 class="sucesso-titulo">Agendamento <em>Confirmado!</em></h3>
+        <p class="sucesso-texto" id="sucesso-texto">
+          <!-- Preenchido pelo JS -->
+        </p>
+        <button class="btn-novo-agendamento" id="btn-novo-agendamento" type="button">
+          ✦ Novo Agendamento
+        </button>
+      </div>
+
+      <!-- Botão Confirmar -->
+      <div class="formulario-acoes">
+        <button class="btn-confirmar" id="btn-confirmar" type="button">
+          Confirmar Agendamento
+        </button>
+        <button class="button-painel" id="button-painel" type="button">
+          Painel
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTATO / RODAPÉ
+  ═══════════════════════════════════════ -->
+  <footer id="contato" class="rodape">
+
+    <div class="rodape-conteudo">
+
+      <div class="rodape-marca">
+        <h3 class="rodape-nome">Gisa <em>Putrique</em></h3>
+        <span class="rodape-slogan">Nail Studio</span>
+      </div>
+
+      <div class="rodape-info">
+        <p class="rodape-info-titulo">Contato</p>
+        <p>📞 (51) 93380-9157</p>
+        <p>📸 @GisaputriqueNails</p>
+        <p>📍 Rua Doze, Bloco 123, Ap 01</p>
+      </div>
+
+      <div class="rodape-horarios">
+        <p class="rodape-info-titulo">Horário de Atendimento</p>
+        <p>Seg — Sex: 08h às 18h</p>
+        <p>Sábado: 08h às 14h</p>
+        <p>Domingo: Fechado</p>
+      </div>
+
+    </div>
+
+    <div class="rodape-copy">
+      <p>© 2025 Gisa Putrique Nail's · Todos os direitos reservados</p>
+    </div>
+
+  </footer>
+
+  <!-- JS da página (você irá desenvolver) -->
+<script src="assets/js/script.js"></script>
+</body>
+</html>
